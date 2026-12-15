@@ -18,11 +18,7 @@
 
 Designed on a clean `48×48` grid with soft atmospheric gradients and dimensional inner-glow lighting across day, night, rain, snow, storm, and sky phenomena.
 
-<div align="center">
-  <img src="./assets/icon-grid-preview.png" alt="All 27 Neo Weather Icons" width="100%" />
-</div>
-
-| Preview | Name | Category | Time |Preview | Name | Category | Time |
+| Preview | Name | Category | Time | Preview | Name | Category | Time |
 | :---: | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
 | <img src="./icons/clear-day.svg" width="32" height="32" /> | `clear-day` | Clear & Clouds | Day | <img src="./icons/clear-night.svg" width="32" height="32" /> | `clear-night` | Clear & Clouds | Night |
 | <img src="./icons/mostly-clear-day.svg" width="32" height="32" /> | `mostly-clear-day` | Clear & Clouds | Day | <img src="./icons/mostly-clear-night.svg" width="32" height="32" /> | `mostly-clear-night` | Clear & Clouds | Night |
