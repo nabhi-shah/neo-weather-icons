@@ -46,15 +46,66 @@ Designed on a clean `48×48` grid with soft atmospheric gradients and dimensiona
 [**Open Neo Weather Icons in Figma →**](https://www.figma.com/design/7nBBZt0uEAv6Zapx1NqSHN/Neo-Weather-Icons)
 
 - **27 Reusable `48×48` Vector Components** (`Weather Icon / clear-day` through `Weather Icon / aurora`) with editable linear & radial gradients and native inner shadows
-- **1-Click Instance Swap** across specimen cards and weather widget layouts
+- **1-Click Instance Swap** across specimen cards
 - **Color, Spacing & Radius Variables** included out of the box
 
 ---
 
-## Quick Usage
+## Easy Integration
 
-### 1. Direct CDN (`<img>`, Framer, Webflow, HTML)
-Use any icon directly via jsDelivr or grab individual SVGs from [`/icons`](./icons):
+Install via **npm / Bun**, embed directly via **jsDelivr CDN**, or deploy as a **lightweight Edge endpoint**.
+
+### 1. Install via npm / Bun (React, Astro, Next.js, TypeScript)
+
+```bash
+# Bun
+bun add github:nabhi-shah/neo-weather-icons
+
+# npm
+npm install github:nabhi-shah/neo-weather-icons
+```
+
+```ts
+import {
+  getWeatherIconSvg,
+  getWeatherIconByWmo,
+  resolveWmoIconName,
+  partlyCloudyDaySvg,
+} from 'neo-weather-icons';
+
+// 1. Get any icon SVG string by name (with optional custom size)
+const svg = getWeatherIconSvg('partly-cloudy-day', { size: 48 });
+
+// 2. Resolve automatically from live Open-Meteo / WMO weather codes (0–99) + day/night
+const liveSvg = getWeatherIconByWmo(2, { isDay: true, size: 64 });
+const iconSlug = resolveWmoIconName(95, { isDay: false }); // → 'thunderstorm'
+
+// 3. Or import individual tree-shakeable SVG strings directly
+console.log(partlyCloudyDaySvg);
+```
+
+**React / Astro inline example:**
+
+```tsx
+import { getWeatherIconSvg } from 'neo-weather-icons';
+
+export function WeatherIcon({ name = 'partly-cloudy-day', size = 48 }) {
+  return (
+    <span
+      style={{ display: 'inline-flex', width: size, height: size }}
+      dangerouslySetInnerHTML={{ __html: getWeatherIconSvg(name, { size }) }}
+    />
+  );
+}
+```
+
+*(Every SVG has globally scoped gradient and filter IDs, so rendering all 27 icons inline on the same page never causes ID collisions.)*
+
+---
+
+### 2. Embed via jsDelivr CDN or SVG Sprite (HTML, Framer, Webflow)
+
+Load individual optimized SVGs directly from **jsDelivr** (pinned to `v1.0.0`):
 
 ```html
 <img
@@ -65,7 +116,7 @@ Use any icon directly via jsDelivr or grab individual SVGs from [`/icons`](./ico
 />
 ```
 
-Or use the combined `7.5 KB` gzipped SVG sprite ([`dist/sprite.svg`](./dist/sprite.svg)):
+Or serve the combined **`7.5 KB` gzipped SVG sprite** ([`dist/sprite.svg`](./dist/sprite.svg)) once and reference any icon via `<use>`:
 
 ```html
 <svg width="48" height="48" aria-hidden="true">
@@ -73,31 +124,48 @@ Or use the combined `7.5 KB` gzipped SVG sprite ([`dist/sprite.svg`](./dist/spri
 </svg>
 ```
 
-### 2. React, Astro, Next.js & TypeScript
-Install directly from GitHub:
+---
+
+### 3. Deploy as a Lightweight Edge Endpoint (Cloudflare Workers / Netlify / Fetch)
+
+Run your own fast weather-icon API that serves icons by name or resolves live WMO weather codes on the fly.
+
+**Option A — Deploy to Cloudflare Workers ([`wrangler.toml`](./wrangler.toml)):**
 
 ```bash
-npm install github:nabhi-shah/neo-weather-icons
-# or
-bun add github:nabhi-shah/neo-weather-icons
+git clone https://github.com/nabhi-shah/neo-weather-icons.git
+cd neo-weather-icons
+bun install && bun run build
+npx wrangler deploy
 ```
+
+**Option B — Deploy to Netlify Edge ([`netlify.toml`](./netlify.toml)):**
+
+```bash
+netlify deploy --prod
+```
+
+**Option C — Mount inside any Next.js / Astro / Hono / Bun app:**
 
 ```ts
-import {
-  getWeatherIconSvg,
-  getWeatherIconByWmo,
-  partlyCloudyDaySvg,
-} from 'neo-weather-icons';
+import { createNeoWeatherApiHandler } from 'neo-weather-icons/edge';
 
-// Get an icon by name
-const svg = getWeatherIconSvg('partly-cloudy-day', { size: 48 });
+const handler = createNeoWeatherApiHandler({
+  basePath: '/api/weather', // optional route prefix
+});
 
-// Or auto-pick from live Open-Meteo / WMO weather codes (0–99) + day/night
-const liveSvg = getWeatherIconByWmo(2, { isDay: true, size: 48 });
+// Standard Web Fetch handler: (req: Request) => Promise<Response>
+export const GET = (req: Request) => handler(req);
 ```
 
-### 3. Optional Edge API (Cloudflare Workers / Netlify Edge)
-If you want an API endpoint that resolves weather conditions automatically (`/v1/icon/partly-cloudy-day.svg` or `/v1/wmo/2.svg?isDay=1`), deploy directly with [`wrangler.toml`](./wrangler.toml) or [`netlify.toml`](./netlify.toml).
+**Available Edge Endpoints:**
+
+| Endpoint | Description |
+| :--- | :--- |
+| `GET /v1/icon/{name}.svg?size=48` | Returns the requested SVG icon (`size` `8`–`512`) |
+| `GET /v1/wmo/{code}.svg?isDay=1` | Resolves WMO weather code (`0`–`99`) + `isDay` (`1` or `0`) to SVG |
+| `GET /v1/sprite.svg` | Combined `<symbol>` SVG sprite (`#neo-wx-{name}`) |
+| `GET /v1/icons` | JSON manifest of all 27 icons and metadata |
 
 ---
 

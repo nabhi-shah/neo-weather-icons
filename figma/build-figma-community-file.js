@@ -1,8 +1,7 @@
-// Neo Weather Icons — Complete Figma Community File Generator
+// Neo Weather Icons — Figma Community File Generator
 // Builds:
-//   1. "🖼️ Cover" — 1920x960 atmospheric weather gradient thumbnail + centered hero icon
+//   1. "🖼️ Cover" — 1920x1080 (16:9) atmospheric weather gradient thumbnail + centered hero icon
 //   2. "🌤️ Weather Icons (27)" — Local Variable Tokens + 27 reusable 48x48 Weather Icon Components + Showcase Grid
-//   3. "📖 Overview & API" — Getting Started, npm SDK, Secure Edge API & WMO Code Cheat Sheet
 
 const ICONS = [
   {
@@ -327,9 +326,10 @@ if (!colorColl) {
   mkColor('color/border/subtle', { r: 0.20, g: 0.33, b: 0.56 }, { r: 0.82, g: 0.89, b: 0.98 }, ['STROKE_COLOR'], '--neo-border-subtle');
 }
 
-// 2. Pages Setup
+// 2. Pages Setup (Cover + Weather Icons only)
 const coverPage = figma.root.children[0];
 coverPage.name = '🖼️ Cover';
+coverPage.backgrounds = [{ type: 'SOLID', color: { r: 0.133, g: 0.408, b: 0.800 } }];
 
 let iconsPage = figma.root.children.find(p => p.name === '🌤️ Weather Icons (27)');
 if (!iconsPage) {
@@ -337,21 +337,21 @@ if (!iconsPage) {
   iconsPage.name = '🌤️ Weather Icons (27)';
 }
 
-let docsPage = figma.root.children.find(p => p.name === '📖 Overview & API');
-if (!docsPage) {
-  docsPage = figma.createPage();
-  docsPage.name = '📖 Overview & API';
+for (const p of [...figma.root.children]) {
+  if (p !== coverPage && p !== iconsPage) {
+    p.remove();
+  }
 }
 
-// 3. Build Cover Page (1920x960)
+// 3. Build Cover Page (Official 1920x1080 16:9 Figma Thumbnail)
 await figma.setCurrentPageAsync(coverPage);
 for (const n of [...coverPage.children]) n.remove();
 
 const coverFrame = figma.createFrame();
-coverFrame.name = 'Thumbnail / 1920x960';
-coverFrame.resize(1920, 960);
-coverFrame.x = 100;
-coverFrame.y = 100;
+coverFrame.name = 'Thumbnail';
+coverFrame.resize(1920, 1080);
+coverFrame.x = 0;
+coverFrame.y = 0;
 coverFrame.clipsContent = true;
 coverFrame.fills = [
   {
@@ -371,27 +371,18 @@ coverFrame.fills = [
 
 const glowOrb = figma.createEllipse();
 glowOrb.name = 'Solar Bloom';
-glowOrb.resize(760, 760);
-glowOrb.x = (1920 - 760) / 2 - 40;
-glowOrb.y = (960 - 760) / 2 - 30;
-glowOrb.fills = [
-  {
-    type: 'GRADIENT_RADIAL',
-    gradientTransform: [[0.5, 0, 0.25], [0, 0.5, 0.25]],
-    gradientStops: [
-      { position: 0, color: { r: 1, g: 0.90, b: 0.62, a: 0.32 } },
-      { position: 0.55, color: { r: 0.62, g: 0.84, b: 1, a: 0.12 } },
-      { position: 1, color: { r: 0.4, g: 0.75, b: 1, a: 0 } }
-    ]
-  }
-];
+glowOrb.resize(620, 620);
+glowOrb.x = (1920 - 620) / 2;
+glowOrb.y = (1080 - 620) / 2;
+glowOrb.fills = [{ type: 'SOLID', color: { r: 0.82, g: 0.93, b: 1 }, opacity: 0.38 }];
+glowOrb.effects = [{ type: 'LAYER_BLUR', radius: 220, visible: true }];
 coverFrame.appendChild(glowOrb);
 
 const heroNode = figma.createNodeFromSvg(HERO_SVG);
-heroNode.name = 'Weather Icon / Partly Cloudy Day';
-heroNode.resize(440, 440);
-heroNode.x = (1920 - 440) / 2;
-heroNode.y = (960 - 440) / 2;
+heroNode.name = 'Hero Weather Icon';
+heroNode.resize(460, 460);
+heroNode.x = (1920 - 460) / 2;
+heroNode.y = (1080 - 460) / 2;
 heroNode.effects = [
   {
     type: 'DROP_SHADOW',
@@ -404,6 +395,10 @@ heroNode.effects = [
   }
 ];
 coverFrame.appendChild(heroNode);
+
+if (typeof figma.setFileThumbnailNodeAsync === 'function') {
+  try { await figma.setFileThumbnailNodeAsync(coverFrame); } catch (_) {}
+}
 
 // 4. Build Weather Icons (27) Component Library Page
 await figma.setCurrentPageAsync(iconsPage);
@@ -442,7 +437,7 @@ header.appendChild(hTitle);
 const hSub = figma.createText();
 hSub.fontName = { family: 'Inter', style: 'Regular' };
 hSub.fontSize = 16;
-hSub.characters = '27 optimized 48×48 atmospheric vector components · WMO 0–99 mapped · npm & Edge API ready';
+hSub.characters = '27 crafted 48×48 atmospheric vector components for apps, widgets, and design systems';
 hSub.fills = [{ type: 'SOLID', color: { r: 0.70, g: 0.81, b: 0.96 } }];
 header.appendChild(hSub);
 showcase.appendChild(header);
@@ -522,44 +517,6 @@ for (let i = 0; i < ICONS.length; i++) {
 
   currentRow.appendChild(card);
 }
-
-// 5. Build Overview & API Page
-await figma.setCurrentPageAsync(docsPage);
-for (const n of [...docsPage.children]) n.remove();
-
-const docCard = figma.createFrame();
-docCard.name = 'Overview & Developer Quickstart';
-docCard.layoutMode = 'VERTICAL';
-docCard.primaryAxisSizingMode = 'AUTO';
-docCard.counterAxisSizingMode = 'FIXED';
-docCard.resize(960, 100);
-docCard.paddingTop = 56;
-docCard.paddingBottom = 56;
-docCard.paddingLeft = 56;
-docCard.paddingRight = 56;
-docCard.itemSpacing = 24;
-docCard.cornerRadius = 28;
-docCard.x = 100;
-docCard.y = 100;
-docCard.fills = [{ type: 'SOLID', color: { r: 0.055, g: 0.118, b: 0.247 } }];
-
-const addDocText = (text, size, style, rgb) => {
-  const t = figma.createText();
-  t.fontName = { family: 'Inter', style };
-  t.fontSize = size;
-  t.characters = text;
-  t.fills = [{ type: 'SOLID', color: rgb }];
-  docCard.appendChild(t);
-  t.resize(848, t.height);
-  t.textAutoResize = 'HEIGHT';
-  return t;
-};
-
-addDocText('Neo Weather Icons — Design & API Guide', 32, 'Bold', { r: 0.96, g: 0.98, b: 1 });
-addDocText('27 atmospheric vector weather icons crafted for modern weather apps, widgets, and spatial interfaces. Every icon is SVGO-optimized, collision-safe (globally unique gradient & inner-shadow IDs), mapped to WMO 0–99 weather codes, and verified with SHA-384 Subresource Integrity.', 15, 'Regular', { r: 0.76, g: 0.85, b: 0.98 });
-addDocText('1. Install via npm / Bun\nnpm install neo-weather-icons\nimport { getWeatherIconByWmo } from "neo-weather-icons";', 14, 'Medium', { r: 0.52, g: 0.80, b: 1 });
-addDocText('2. Secure Edge API Endpoints\n• GET /v1/icons — Full JSON manifest with SHA-384 SRI hashes\n• GET /v1/icon/{name}.svg?size=48&prefix=wx — Validated SVG with CSP & immutable ETag\n• GET /v1/wmo/{code}.svg?isDay=1 — Direct Open-Meteo / WMO weather-code resolver\n• GET /v1/sprite.svg — 7.5 KB gzipped combined SVG symbol sprite', 14, 'Regular', { r: 0.86, g: 0.92, b: 1 });
-addDocText('GitHub: https://github.com/nabhi-shah/neo-weather-icons · MIT License', 13, 'Medium', { r: 0.62, g: 0.74, b: 0.92 });
 
 await figma.setCurrentPageAsync(coverPage);
 return { success: true, componentCount: compIds.length };
