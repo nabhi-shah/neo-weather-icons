@@ -1,0 +1,692 @@
+{
+  "package": "neo-weather-icons",
+  "version": "1.0.0",
+  "count": 27,
+  "sprite": {
+    "path": "dist/sprite.svg",
+    "bytes": 75525,
+    "gzipBytes": 7730,
+    "etag": "\"eed77a0f2b12c5cc5ac72416c0c88f3b\"",
+    "integrity": "sha384-Y8UQzRTjxAMe7GeZUnrR6TV1hX0qKQIo565gxJ+jNIGnT7GMXZMd+6UASm4Nln+v"
+  },
+  "icons": [
+    {
+      "name": "aurora",
+      "label": "Aurora Borealis",
+      "category": "phenomena",
+      "timeOfDay": "night",
+      "wmoCodes": [],
+      "tags": [
+        "aurora",
+        "northern-lights",
+        "polar",
+        "night"
+      ],
+      "viewBox": "-1.55 -8.23 50 50",
+      "width": 48,
+      "height": 48,
+      "bytes": 1777,
+      "gzipBytes": 884,
+      "etag": "\"228b2c4b78abb54b9c2d1d35bbbb8433\"",
+      "integrity": "sha384-Z5PjoGgA31923kOsufAI4FJQURqiaS8Ts2ItZ3g6Oprq0kcROtJmsVGWmRmSTUWW",
+      "path": "icons/aurora.svg",
+      "symbolId": "neo-wx-aurora"
+    },
+    {
+      "name": "blizzard",
+      "label": "Blizzard / Heavy Snow",
+      "category": "snow",
+      "timeOfDay": "neutral",
+      "wmoCodes": [
+        75,
+        86
+      ],
+      "tags": [
+        "blizzard",
+        "snowflake",
+        "ice",
+        "freeze",
+        "heavy-snow"
+      ],
+      "viewBox": "0.38 -0.88 47.44 47.44",
+      "width": 48,
+      "height": 48,
+      "bytes": 1461,
+      "gzipBytes": 505,
+      "etag": "\"48ac29eebdc5cb8d68266d248519abb8\"",
+      "integrity": "sha384-lm+U4W4gzdO1v4rF2wI/FBIBD3wlIkThcLbwXI2NKi/B/l/o9gww1rv/ewyW+JpH",
+      "path": "icons/blizzard.svg",
+      "symbolId": "neo-wx-blizzard"
+    },
+    {
+      "name": "clear-day",
+      "label": "Clear Day",
+      "category": "clear-clouds",
+      "timeOfDay": "day",
+      "wmoCodes": [
+        0
+      ],
+      "tags": [
+        "sun",
+        "sunny",
+        "clear",
+        "day",
+        "bright"
+      ],
+      "viewBox": "1.56 -0.51 44.69 44.69",
+      "width": 48,
+      "height": 48,
+      "bytes": 491,
+      "gzipBytes": 320,
+      "etag": "\"5ac414b0437df3d06631dcb5ac6f09e4\"",
+      "integrity": "sha384-ARLaRAdfTphi0VlFCoF/58SFGgXN5gendpZ6BOfLjQVVSK38aaTienAHB9wj2umg",
+      "path": "icons/clear-day.svg",
+      "symbolId": "neo-wx-clear-day"
+    },
+    {
+      "name": "clear-night",
+      "label": "Clear Night",
+      "category": "clear-clouds",
+      "timeOfDay": "night",
+      "wmoCodes": [
+        0
+      ],
+      "tags": [
+        "moon",
+        "crescent",
+        "clear",
+        "night",
+        "starry"
+      ],
+      "viewBox": "-0.41 -2.17 48.81 48.81",
+      "width": 48,
+      "height": 48,
+      "bytes": 956,
+      "gzipBytes": 584,
+      "etag": "\"dcdb92484b035efd94c2343d6c3a78af\"",
+      "integrity": "sha384-asOubX6mjJytRzPrim1EmX1C/Cw52BtLSWT5Qt6sP1dUFkmMqs65Hn4ymviBWime",
+      "path": "icons/clear-night.svg",
+      "symbolId": "neo-wx-clear-night"
+    },
+    {
+      "name": "cloudy-day",
+      "label": "Cloudy Day",
+      "category": "clear-clouds",
+      "timeOfDay": "day",
+      "wmoCodes": [
+        2,
+        3
+      ],
+      "tags": [
+        "cloud",
+        "cloudy",
+        "day"
+      ],
+      "viewBox": "-0.59 -9.3 49.38 49.38",
+      "width": 48,
+      "height": 48,
+      "bytes": 2343,
+      "gzipBytes": 761,
+      "etag": "\"33aed6a2945128ee1eb7103a70732cd4\"",
+      "integrity": "sha384-THZZ3k9uP+QniZTAkZK+4xEHf6v7r3TBQIKruIOuIOoHq1Rn9GPbd+H9fNgBM+pQ",
+      "path": "icons/cloudy-day.svg",
+      "symbolId": "neo-wx-cloudy-day"
+    },
+    {
+      "name": "cloudy-night",
+      "label": "Cloudy Night",
+      "category": "clear-clouds",
+      "timeOfDay": "night",
+      "wmoCodes": [
+        2,
+        3
+      ],
+      "tags": [
+        "cloud",
+        "cloudy",
+        "night"
+      ],
+      "viewBox": "-0.78 -9.49 49.38 49.38",
+      "width": 48,
+      "height": 48,
+      "bytes": 2344,
+      "gzipBytes": 744,
+      "etag": "\"4864af074c34a38b9191adab21b62b21\"",
+      "integrity": "sha384-AxJMzF2eU7Us30mk4DEpI7uvIfo/uOZIGd2iTbs3qHRX2kf9pWe8BNuyhbq+BTvE",
+      "path": "icons/cloudy-night.svg",
+      "symbolId": "neo-wx-cloudy-night"
+    },
+    {
+      "name": "drizzle-day",
+      "label": "Drizzle Day",
+      "category": "rain",
+      "timeOfDay": "day",
+      "wmoCodes": [
+        51,
+        53,
+        55,
+        56,
+        57
+      ],
+      "tags": [
+        "drizzle",
+        "light-rain",
+        "mist",
+        "day"
+      ],
+      "viewBox": "3.38 0.31 41.25 41.25",
+      "width": 48,
+      "height": 48,
+      "bytes": 3366,
+      "gzipBytes": 1128,
+      "etag": "\"556313697f00d673f8b4756a18ad9110\"",
+      "integrity": "sha384-1Tfssr765tB6ar5gjx5TBKyfXZ95Fhps6VOnk+cJANZOumnoGOemq74QQPDx4u4M",
+      "path": "icons/drizzle-day.svg",
+      "symbolId": "neo-wx-drizzle-day"
+    },
+    {
+      "name": "drizzle-night",
+      "label": "Drizzle Night",
+      "category": "rain",
+      "timeOfDay": "night",
+      "wmoCodes": [
+        51,
+        53,
+        55,
+        56,
+        57
+      ],
+      "tags": [
+        "drizzle",
+        "light-rain",
+        "mist",
+        "night"
+      ],
+      "viewBox": "3.2 0.31 41.25 41.25",
+      "width": 48,
+      "height": 48,
+      "bytes": 3365,
+      "gzipBytes": 1110,
+      "etag": "\"f11f1fcf5dd4e9a7fb1c9c8fa01399b3\"",
+      "integrity": "sha384-eyaCEJfOqW1E4wtc2jv/PBA3sJ1jTbsKFye4vFM5ZRu3TRXGuAfRNihdXiJClByK",
+      "path": "icons/drizzle-night.svg",
+      "symbolId": "neo-wx-drizzle-night"
+    },
+    {
+      "name": "dust",
+      "label": "Dust & Sand Haze",
+      "category": "atmosphere",
+      "timeOfDay": "neutral",
+      "wmoCodes": [],
+      "tags": [
+        "dust",
+        "sand",
+        "haze",
+        "smoke",
+        "air-quality"
+      ],
+      "viewBox": "1.13 -5.76 45 45",
+      "width": 48,
+      "height": 48,
+      "bytes": 3169,
+      "gzipBytes": 738,
+      "etag": "\"2ba96d50d58c5c5d164c44549e8b392e\"",
+      "integrity": "sha384-F7Cjj26c1sUYF5XsTYI6e25eWCliu6HwM3i1ztAjIL0T+0RbUzRL73YneEdSuwbG",
+      "path": "icons/dust.svg",
+      "symbolId": "neo-wx-dust"
+    },
+    {
+      "name": "fog-day",
+      "label": "Fog Day",
+      "category": "atmosphere",
+      "timeOfDay": "day",
+      "wmoCodes": [
+        45,
+        48
+      ],
+      "tags": [
+        "fog",
+        "mist",
+        "haze",
+        "sun",
+        "day"
+      ],
+      "viewBox": "1.13 -5.95 45 45",
+      "width": 48,
+      "height": 48,
+      "bytes": 3175,
+      "gzipBytes": 775,
+      "etag": "\"951aa58805e7a4ee0112304d11536e30\"",
+      "integrity": "sha384-oF4Z3sfePCfU6yQ2EzhWeX6yfImswPttU2KM8mdviYJitUB3QCOzRLkN8LvjdHoQ",
+      "path": "icons/fog-day.svg",
+      "symbolId": "neo-wx-fog-day"
+    },
+    {
+      "name": "fog-night",
+      "label": "Fog Night",
+      "category": "atmosphere",
+      "timeOfDay": "night",
+      "wmoCodes": [
+        45,
+        48
+      ],
+      "tags": [
+        "fog",
+        "mist",
+        "haze",
+        "moon",
+        "night"
+      ],
+      "viewBox": "0.95 -5.95 45 45",
+      "width": 48,
+      "height": 48,
+      "bytes": 3379,
+      "gzipBytes": 978,
+      "etag": "\"b0da4645cdf38b664d5f5884f613e4b2\"",
+      "integrity": "sha384-W8KPT99hfXeNjrO4OzmF74ulDyuOKVy1WbbfVRyIoti1mTcMe0teH9yLWnoFJKwZ",
+      "path": "icons/fog-night.svg",
+      "symbolId": "neo-wx-fog-night"
+    },
+    {
+      "name": "heavy-rain",
+      "label": "Heavy Rain / Downpour",
+      "category": "rain",
+      "timeOfDay": "neutral",
+      "wmoCodes": [
+        63,
+        65,
+        66,
+        67
+      ],
+      "tags": [
+        "heavy-rain",
+        "downpour",
+        "torrential",
+        "rain"
+      ],
+      "viewBox": "5.39 3.06 41.25 41.25",
+      "width": 48,
+      "height": 48,
+      "bytes": 2676,
+      "gzipBytes": 865,
+      "etag": "\"252afd0774a5e530189ca02ad2ede654\"",
+      "integrity": "sha384-bIkSKg4Xuxlu3LXj+oZp6EMpCpRLhsb4xtZnxysi0ZGt71uYHxeFrRq3DEXQUAps",
+      "path": "icons/heavy-rain.svg",
+      "symbolId": "neo-wx-heavy-rain"
+    },
+    {
+      "name": "mostly-clear-day",
+      "label": "Mostly Clear Day",
+      "category": "clear-clouds",
+      "timeOfDay": "day",
+      "wmoCodes": [
+        1
+      ],
+      "tags": [
+        "sun",
+        "cloud",
+        "fair",
+        "mostly-sunny",
+        "day"
+      ],
+      "viewBox": "3.41 -5.13 41 41",
+      "width": 48,
+      "height": 48,
+      "bytes": 1797,
+      "gzipBytes": 767,
+      "etag": "\"2cdd09361e0508864c5a5fcf2866e933\"",
+      "integrity": "sha384-splv796aESfLH4akMwB+Mh0zJkFeNLtgNem/8z8Ika/KrF/6LCBFBJ54Q4iOY5kj",
+      "path": "icons/mostly-clear-day.svg",
+      "symbolId": "neo-wx-mostly-clear-day"
+    },
+    {
+      "name": "mostly-clear-night",
+      "label": "Mostly Clear Night",
+      "category": "clear-clouds",
+      "timeOfDay": "night",
+      "wmoCodes": [
+        1
+      ],
+      "tags": [
+        "moon",
+        "cloud",
+        "fair",
+        "mostly-clear",
+        "night"
+      ],
+      "viewBox": "4.88 -4.59 41 41",
+      "width": 48,
+      "height": 48,
+      "bytes": 1968,
+      "gzipBytes": 972,
+      "etag": "\"608c64e33f7051788932048d98374df1\"",
+      "integrity": "sha384-YsjJ4Rib8157bfxlkapT21/E9oLJjd4lT7mqgKmwoKpkTE7tjOiQfLz4jQd7nsgo",
+      "path": "icons/mostly-clear-night.svg",
+      "symbolId": "neo-wx-mostly-clear-night"
+    },
+    {
+      "name": "overcast-day",
+      "label": "Overcast Day",
+      "category": "clear-clouds",
+      "timeOfDay": "day",
+      "wmoCodes": [
+        3
+      ],
+      "tags": [
+        "clouds",
+        "overcast",
+        "layered",
+        "day"
+      ],
+      "viewBox": "1.91 -3.34 44.38 44.38",
+      "width": 48,
+      "height": 48,
+      "bytes": 3565,
+      "gzipBytes": 889,
+      "etag": "\"76296e0d39f621d9fe764a5a33afe145\"",
+      "integrity": "sha384-QFjrpYK3yhPx8iwT+Fs7228xFMKWlPL0Byt+7FfEcQTN3Nd854yphB1woLAzzXWP",
+      "path": "icons/overcast-day.svg",
+      "symbolId": "neo-wx-overcast-day"
+    },
+    {
+      "name": "overcast-night",
+      "label": "Overcast Night",
+      "category": "clear-clouds",
+      "timeOfDay": "night",
+      "wmoCodes": [
+        3
+      ],
+      "tags": [
+        "clouds",
+        "overcast",
+        "layered",
+        "night"
+      ],
+      "viewBox": "2.27 -3.34 44.38 44.38",
+      "width": 48,
+      "height": 48,
+      "bytes": 3565,
+      "gzipBytes": 870,
+      "etag": "\"3cc45d586c93ade6c702b58207a3baf3\"",
+      "integrity": "sha384-oYL3lQeREbWIiJ1AvAu39hm/+1Tczh3CaFb73mFMuj4DiG91QEJnEgR6KgWZkdIl",
+      "path": "icons/overcast-night.svg",
+      "symbolId": "neo-wx-overcast-night"
+    },
+    {
+      "name": "partly-cloudy-day",
+      "label": "Partly Cloudy Day",
+      "category": "clear-clouds",
+      "timeOfDay": "day",
+      "wmoCodes": [
+        2
+      ],
+      "tags": [
+        "sun",
+        "cloud",
+        "partly-cloudy",
+        "day"
+      ],
+      "viewBox": "3.81 -6.02 43.13 43.13",
+      "width": 48,
+      "height": 48,
+      "bytes": 2636,
+      "gzipBytes": 808,
+      "etag": "\"f932231ef6d2d520e14b53358020e94e\"",
+      "integrity": "sha384-T0L3LxCG7Kz25vraochr+X/+d2XGCNXI38cCKs9aPGnS3ygf0klxjfZHfAxDawWf",
+      "path": "icons/partly-cloudy-day.svg",
+      "symbolId": "neo-wx-partly-cloudy-day"
+    },
+    {
+      "name": "partly-cloudy-night",
+      "label": "Partly Cloudy Night",
+      "category": "clear-clouds",
+      "timeOfDay": "night",
+      "wmoCodes": [
+        2
+      ],
+      "tags": [
+        "moon",
+        "cloud",
+        "partly-cloudy",
+        "night"
+      ],
+      "viewBox": "4.81 -4.85 41.88 41.88",
+      "width": 48,
+      "height": 48,
+      "bytes": 2838,
+      "gzipBytes": 1014,
+      "etag": "\"07cf7b0167fba09fed980f8b0f56ece0\"",
+      "integrity": "sha384-CE1mAwRMaCrYQs30KtlFFtm+a7ocYLos549pfMX46lHL5qsi1Rw4FnvEPbfQOIwn",
+      "path": "icons/partly-cloudy-night.svg",
+      "symbolId": "neo-wx-partly-cloudy-night"
+    },
+    {
+      "name": "rain-day",
+      "label": "Rain Day",
+      "category": "rain",
+      "timeOfDay": "day",
+      "wmoCodes": [
+        61
+      ],
+      "tags": [
+        "rain",
+        "moderate-rain",
+        "drops",
+        "day"
+      ],
+      "viewBox": "5.2 -0.6 41.25 41.25",
+      "width": 48,
+      "height": 48,
+      "bytes": 3862,
+      "gzipBytes": 1151,
+      "etag": "\"e931c577b8fd6b53b3cdd71f92413c72\"",
+      "integrity": "sha384-BfAPZmSHkXvZpAFZCenfiIYVuCBiuIfWlDaA55njA+UA+NAPKXiEpCOXtzjKpeWB",
+      "path": "icons/rain-day.svg",
+      "symbolId": "neo-wx-rain-day"
+    },
+    {
+      "name": "rain-night",
+      "label": "Rain Night",
+      "category": "rain",
+      "timeOfDay": "night",
+      "wmoCodes": [
+        61
+      ],
+      "tags": [
+        "rain",
+        "moderate-rain",
+        "drops",
+        "night"
+      ],
+      "viewBox": "5.58 -0.6 41.25 41.25",
+      "width": 48,
+      "height": 48,
+      "bytes": 3863,
+      "gzipBytes": 1134,
+      "etag": "\"6f794e8bb2c1ca6c65575b4d17ac3ead\"",
+      "integrity": "sha384-Cl8Is63+JZETlg06x+CiIbgnmfPq9rPzBJ6aVT/NDOQPEnbqlNYaTU+dWga7ubas",
+      "path": "icons/rain-night.svg",
+      "symbolId": "neo-wx-rain-night"
+    },
+    {
+      "name": "rain-showers-day",
+      "label": "Rain Showers Day",
+      "category": "rain",
+      "timeOfDay": "day",
+      "wmoCodes": [
+        80,
+        81,
+        82
+      ],
+      "tags": [
+        "showers",
+        "sunshower",
+        "rain",
+        "sun",
+        "day"
+      ],
+      "viewBox": "5.05 -1.79 41.94 41.94",
+      "width": 48,
+      "height": 48,
+      "bytes": 4295,
+      "gzipBytes": 1262,
+      "etag": "\"5e9f4faa4851992fa999500d9e313008\"",
+      "integrity": "sha384-W/sUuAWm2wdlRPdR4xiUF5lDdkhFN88pM3TI4tw8aG1N+e9kAZUnPcCTiZ1AkyNm",
+      "path": "icons/rain-showers-day.svg",
+      "symbolId": "neo-wx-rain-showers-day"
+    },
+    {
+      "name": "rain-showers-night",
+      "label": "Rain Showers Night",
+      "category": "rain",
+      "timeOfDay": "night",
+      "wmoCodes": [
+        80,
+        81,
+        82
+      ],
+      "tags": [
+        "showers",
+        "rain",
+        "moon",
+        "night"
+      ],
+      "viewBox": "3.21 -3.81 44.69 44.69",
+      "width": 48,
+      "height": 48,
+      "bytes": 4431,
+      "gzipBytes": 1406,
+      "etag": "\"f0b4940b5a517468a0e5c358f3bbfa55\"",
+      "integrity": "sha384-d+PTqE2PAEM3oBd0ecgKsONdMDxELPZIooiHk5oHls/iNguGIUk5/uUyT8a7tjJY",
+      "path": "icons/rain-showers-night.svg",
+      "symbolId": "neo-wx-rain-showers-night"
+    },
+    {
+      "name": "rainbow-day",
+      "label": "Rainbow Day",
+      "category": "phenomena",
+      "timeOfDay": "day",
+      "wmoCodes": [],
+      "tags": [
+        "rainbow",
+        "sunshower",
+        "arc",
+        "day"
+      ],
+      "viewBox": "-0.73 -9.33 50 50",
+      "width": 48,
+      "height": 48,
+      "bytes": 2799,
+      "gzipBytes": 937,
+      "etag": "\"13fefdaa2071e03a39c3d331247a58cc\"",
+      "integrity": "sha384-MPv2QqlQu2mpplf7W+KE78jAS8pnReao6mXIlCOYiTGlVz+kURoRlLypG1JDroH2",
+      "path": "icons/rainbow-day.svg",
+      "symbolId": "neo-wx-rainbow-day"
+    },
+    {
+      "name": "rainbow-night",
+      "label": "Rainbow Night",
+      "category": "phenomena",
+      "timeOfDay": "night",
+      "wmoCodes": [],
+      "tags": [
+        "moonbow",
+        "rainbow",
+        "arc",
+        "night"
+      ],
+      "viewBox": "-0.63 -9.88 50 50",
+      "width": 48,
+      "height": 48,
+      "bytes": 2799,
+      "gzipBytes": 921,
+      "etag": "\"6a99dd8f4af7d61ddc3c93ffdd302a84\"",
+      "integrity": "sha384-hAzs8Po/wZsZBO/TBbl4KE3yF9u4VoTqxsKSJyZju7h5uJVq//oigSz6l4DZmOZl",
+      "path": "icons/rainbow-night.svg",
+      "symbolId": "neo-wx-rainbow-night"
+    },
+    {
+      "name": "snow-day",
+      "label": "Snow Day",
+      "category": "snow",
+      "timeOfDay": "day",
+      "wmoCodes": [
+        71,
+        73,
+        77,
+        85
+      ],
+      "tags": [
+        "snow",
+        "flurries",
+        "winter",
+        "flakes",
+        "day"
+      ],
+      "viewBox": "3.55 -3.94 41.25 41.25",
+      "width": 48,
+      "height": 48,
+      "bytes": 2675,
+      "gzipBytes": 898,
+      "etag": "\"144c93796ae11b44195db36a0508c847\"",
+      "integrity": "sha384-5n6nqiAdqvIlAGy2EbP4aIOVehMcxyUMFmA4bPJMj7vXkjIIFvVsmGXM7LlFp8LC",
+      "path": "icons/snow-day.svg",
+      "symbolId": "neo-wx-snow-day"
+    },
+    {
+      "name": "snow-night",
+      "label": "Snow Night",
+      "category": "snow",
+      "timeOfDay": "night",
+      "wmoCodes": [
+        71,
+        73,
+        77,
+        85
+      ],
+      "tags": [
+        "snow",
+        "flurries",
+        "winter",
+        "flakes",
+        "night"
+      ],
+      "viewBox": "3.93 -3.94 41.25 41.25",
+      "width": 48,
+      "height": 48,
+      "bytes": 2684,
+      "gzipBytes": 883,
+      "etag": "\"92c3d09d5908a9e3cc1f0f311d127bdd\"",
+      "integrity": "sha384-mkFOo+DpDj65HlyVhGwfKEdPyJrcsSVzloUoZB3d/fpCreMuD0uzAIEv3+2pwbMY",
+      "path": "icons/snow-night.svg",
+      "symbolId": "neo-wx-snow-night"
+    },
+    {
+      "name": "thunderstorm",
+      "label": "Thunderstorm",
+      "category": "storm",
+      "timeOfDay": "neutral",
+      "wmoCodes": [
+        95,
+        96,
+        99
+      ],
+      "tags": [
+        "thunderstorm",
+        "lightning",
+        "bolt",
+        "storm",
+        "thunder"
+      ],
+      "viewBox": "3.75 1.56 41.25 41.25",
+      "width": 48,
+      "height": 48,
+      "bytes": 4238,
+      "gzipBytes": 1236,
+      "etag": "\"337cd3b644aefcb530f52e4a6235bc8e\"",
+      "integrity": "sha384-zuZ84YPKvPIDEZhQZShMWBHvJAg5wMA8O8B+XBSOQ2rI9xhX+Q3d9h6JOsvvKr9U",
+      "path": "icons/thunderstorm.svg",
+      "symbolId": "neo-wx-thunderstorm"
+    }
+  ]
+}

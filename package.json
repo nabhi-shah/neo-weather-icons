@@ -1,0 +1,64 @@
+{
+  "name": "neo-weather-icons",
+  "version": "1.0.0",
+  "description": "27 crafted atmospheric vector weather icons for apps, widgets, and design systems.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./edge": {
+      "types": "./dist/edge.d.ts",
+      "import": "./dist/edge.js"
+    },
+    "./manifest.json": "./dist/manifest.json",
+    "./sprite.svg": "./dist/sprite.svg",
+    "./icons/*": "./icons/*"
+  },
+  "files": [
+    "dist",
+    "icons",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "optimize": "python3 scripts/optimize-icons.py && bun run scripts/post-svgo.ts",
+    "build": "bun run optimize && bun run scripts/build-package.ts && bunx tsup",
+    "verify:visual": "python3 scripts/verify-visual-diff.py",
+    "test": "bun test"
+  },
+  "keywords": [
+    "weather",
+    "weather-icons",
+    "svg",
+    "icons",
+    "wmo",
+    "open-meteo",
+    "atmospheric",
+    "design-system",
+    "figma",
+    "edge-api"
+  ],
+  "author": "Nabhi Shah (https://nabhi.site)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nabhi-shah/neo-weather-icons.git"
+  },
+  "homepage": "https://github.com/nabhi-shah/neo-weather-icons#readme",
+  "bugs": {
+    "url": "https://github.com/nabhi-shah/neo-weather-icons/issues"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "svgo": "^3.3.2",
+    "tsup": "^8.3.6",
+    "typescript": "^5.7.2"
+  }
+}

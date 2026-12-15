@@ -1,0 +1,8 @@
+name = "neo-weather-icons-api"
+main = "dist/edge.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "*"
+RATE_LIMIT_PER_MINUTE = "240"
+# Optional: set NEO_WEATHER_API_KEYS via `wrangler secret put NEO_WEATHER_API_KEYS`
